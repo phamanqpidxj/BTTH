@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T7 - Tính tổng mảng</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .back-link { align-self: flex-start; margin-bottom: 20px; text-decoration: none; color: #4a90d9; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+        .container { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 30px; width: 100%; max-width: 500px; }
+        h1 { color: #333; margin-bottom: 8px; font-size: 1.5rem; }
+        .desc { color: #666; margin-bottom: 20px; font-size: 0.95rem; }
+        .array-display { background: #f7f9fc; border: 2px solid #e1e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; text-align: center; }
+        .array-display .label { font-size: 0.85rem; color: #888; margin-bottom: 8px; }
+        .array-display .values { font-size: 1.4rem; font-weight: 700; color: #4a90d9; letter-spacing: 2px; }
+        .result { background: #e8f5e9; border: 2px solid #a5d6a7; border-radius: 8px; padding: 16px; text-align: center; }
+        .result .label { font-size: 0.85rem; color: #666; margin-bottom: 8px; }
+        .result .value { font-size: 2rem; font-weight: 700; color: #2e7d32; }
+        .steps { margin-top: 16px; background: #fff8e1; border: 2px solid #ffe082; border-radius: 8px; padding: 16px; }
+        .steps .label { font-size: 0.85rem; color: #888; margin-bottom: 8px; }
+        .steps .calc { font-size: 1rem; color: #555; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Trang chủ</a>
+    <div class="container">
+        <h1>Bài tập T7: Tính tổng mảng</h1>
+        <p class="desc">Khai báo mảng số và hiển thị tổng các phần tử.</p>
+        <div class="array-display">
+            <div class="label">Mảng số</div>
+            <div class="values" id="arrayDisplay"></div>
+        </div>
+        <div class="steps" id="stepsDisplay">
+            <div class="label">Quá trình tính</div>
+            <div class="calc" id="calcDisplay"></div>
+        </div>
+        <div class="result">
+            <div class="label">Tổng các phần tử</div>
+            <div class="value" id="sumResult"></div>
+        </div>
+    </div>
+
+    <script>
+        var numbers = [1, 5, 10, 2];
+
+        document.getElementById('arrayDisplay').textContent = '[' + numbers.join(', ') + ']';
+
+        var sum = 0;
+        for (var i = 0; i < numbers.length; i++) {
+            sum += numbers[i];
+        }
+
+        document.getElementById('calcDisplay').textContent = numbers.join(' + ') + ' = ' + sum;
+        document.getElementById('sumResult').textContent = sum;
+    </script>
+</body>
+</html>

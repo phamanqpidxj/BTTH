@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T3 - Lọc danh sách</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .back-link { align-self: flex-start; margin-bottom: 20px; text-decoration: none; color: #4a90d9; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+        .container { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 30px; width: 100%; max-width: 500px; }
+        h1 { color: #333; margin-bottom: 8px; font-size: 1.5rem; }
+        .desc { color: #666; margin-bottom: 20px; font-size: 0.95rem; }
+        input[type="text"] { width: 100%; padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        input[type="text"]:focus { border-color: #4a90d9; }
+        ul { list-style: none; margin-top: 16px; }
+        ul li { padding: 10px 14px; border-bottom: 1px solid #eee; font-size: 1rem; color: #444; transition: background 0.2s; }
+        ul li:hover { background: #f7f9fc; }
+        ul li.hidden { display: none; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Trang chủ</a>
+    <div class="container">
+        <h1>Bài tập T3: Lọc danh sách</h1>
+        <p class="desc">Nhập từ khóa để lọc các mục trong danh sách bên dưới.</p>
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa tìm kiếm...">
+        <ul id="itemList">
+            <li>HTML cơ bản</li>
+            <li>CSS nâng cao</li>
+            <li>JavaScript căn bản</li>
+            <li>React framework</li>
+            <li>Node.js backend</li>
+            <li>Python lập trình</li>
+            <li>Cơ sở dữ liệu SQL</li>
+            <li>Git quản lý mã nguồn</li>
+            <li>API RESTful</li>
+            <li>Thuật toán và cấu trúc dữ liệu</li>
+        </ul>
+    </div>
+
+    <script>
+        function filterList() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('#itemList li');
+
+            items.forEach(function(item) {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(keyword)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterList);
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK3 - Tính phí vận chuyển</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .back-link { align-self: flex-start; margin-bottom: 20px; text-decoration: none; color: #4a90d9; font-weight: 600; }
+        .back-link:hover { text-decoration: underline; }
+        .container { background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 30px; width: 100%; max-width: 520px; }
+        h1 { color: #333; margin-bottom: 8px; font-size: 1.5rem; }
+        .desc { color: #666; margin-bottom: 20px; font-size: 0.95rem; }
+        .product-list { margin-bottom: 20px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+        .product-item label { font-size: 1rem; color: #444; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .product-item .price { font-weight: 600; color: #333; }
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: #4a90d9; cursor: pointer; }
+        .summary { background: #f7f9fc; border-radius: 8px; padding: 20px; margin-top: 16px; }
+        .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 1rem; color: #555; }
+        .summary-row.total { border-top: 2px solid #ddd; margin-top: 8px; padding-top: 12px; font-size: 1.2rem; font-weight: 700; color: #2e7d32; }
+        .free-shipping { color: #4a90d9; font-weight: 600; font-size: 0.85rem; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Trang chủ</a>
+    <div class="container">
+        <h1>Bài tập TK3: Tính phí vận chuyển</h1>
+        <p class="desc">Chọn sản phẩm để thêm vào đơn hàng. Đơn hàng trên $50 được miễn phí vận chuyển.</p>
+
+        <div class="product-list" id="productList">
+            <div class="product-item">
+                <label><input type="checkbox" value="15" onchange="calculate()"> Áo thun</label>
+                <span class="price">$15.00</span>
+            </div>
+            <div class="product-item">
+                <label><input type="checkbox" value="25" onchange="calculate()"> Quần jeans</label>
+                <span class="price">$25.00</span>
+            </div>
+            <div class="product-item">
+                <label><input type="checkbox" value="10" onchange="calculate()"> Mũ lưỡi trai</label>
+                <span class="price">$10.00</span>
+            </div>
+            <div class="product-item">
+                <label><input type="checkbox" value="8" onchange="calculate()"> Tất (3 đôi)</label>
+                <span class="price">$8.00</span>
+            </div>
+            <div class="product-item">
+                <label><input type="checkbox" value="30" onchange="calculate()"> Giày thể thao</label>
+                <span class="price">$30.00</span>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-row">
+                <span>Tổng đơn hàng:</span>
+                <span id="subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Phí vận chuyển:</span>
+                <span id="shipping">$5.00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Tổng thanh toán:</span>
+                <span id="totalPayment">$5.00</span>
+            </div>
+            <div class="free-shipping" id="freeShippingMsg" style="display:none;">
+                Bạn được miễn phí vận chuyển vì đơn hàng trên $50!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateShipping(orderTotal) {
+            if (orderTotal > 50) {
+                return 0;
+            }
+            return 5;
+        }
+
+        function calculate() {
+            var checkboxes = document.querySelectorAll('#productList input[type="checkbox"]');
+            var orderTotal = 0;
+
+            checkboxes.forEach(function(cb) {
+                if (cb.checked) {
+                    orderTotal += parseFloat(cb.value);
+                }
+            });
+
+            var shipping = calculateShipping(orderTotal);
+            var totalPayment = orderTotal + shipping;
+
+            document.getElementById('subtotal').textContent = '$' + orderTotal.toFixed(2);
+            document.getElementById('shipping').textContent = shipping === 0 ? '$0.00 (Miễn phí)' : '$5.00';
+            document.getElementById('totalPayment').textContent = '$' + totalPayment.toFixed(2);
+            document.getElementById('freeShippingMsg').style.display = shipping === 0 ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
